@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新加坡母婴市场商机分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals & Soft Sage -->
+    <!-- Application Structure Plan: A tab-based SPA dashboard design was chosen to organize the complex market analysis into logical, digestible sections: 1) Market Overview, 2) Consumer Insights, 3) Opportunity Analysis, and 4) Profit Calculator. This structure allows users to navigate non-linearly, either getting a high-level summary or diving deep into a specific area of interest. The flow is designed to guide a potential entrepreneur from understanding the broad market landscape to identifying specific, profitable product opportunities, culminating in a practical tool to test their own business ideas. This is more user-friendly than a long, scrolling report. -->
+    <!-- Visualization & Content Choices: 
+    - Market Size (Report Info) -> Goal: Inform -> Viz: KPI Cards (HTML/Tailwind) -> Interaction: None -> Justification: Provides immediate, high-impact understanding of market scale.
+    - Market Growth (Report Info) -> Goal: Show Change -> Viz: Line Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Clearly illustrates market trends over time.
+    - Category Share (Report Info) -> Goal: Compare Proportions -> Viz: Donut Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Shows the relative importance of different product categories at a glance.
+    - Purchasing Drivers (Report Info) -> Goal: Compare Factors -> Viz: Bar Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Effectively compares the importance of different consumer motivations.
+    - Demand vs. Margin (Report Info) -> Goal: Find Relationships/Organize -> Viz: Bubble Chart (Chart.js) -> Interaction: Click on bubbles -> Justification: The best way to visualize three dimensions of data (demand, margin, market size) to quickly spot the most promising product categories in the "sweet spot".
+    - Profit Calculation (Report Info) -> Goal: Inform/Interact -> Viz: Interactive Form (HTML/JS) -> Interaction: User input -> Justification: A practical tool that empowers the user to apply the report's findings to their specific product ideas, making the analysis actionable.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #FDFBF8; /* Warm off-white */
+            color: #3f3f46; /* Zinc 700 */
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn.active {
+            border-bottom-color: #6D9773; /* Soft Sage */
+            color: #4B684F; /* Darker Sage */
+            font-weight: 600;
+        }
+        .kpi-card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .bubble-legend span {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-[#4B684F]">新加坡母婴市场商机分析报告</h1>
+            <p class="mt-2 text-lg text-gray-600">您的在线母婴业务决策仪表盘</p>
+        </header>
+
+        <nav class="flex justify-center border-b border-gray-200 mb-8 space-x-4 md:space-x-8">
+            <button class="tab-btn active text-lg py-3 px-2" onclick="showTab('marketOverview')">市场总览</button>
+            <button class="tab-btn text-lg py-3 px-2" onclick="showTab('consumerInsights')">消费者洞察</button>
+            <button class="tab-btn text-lg py-3 px-2" onclick="showTab('opportunityAnalysis')">机会分析</button>
+            <button class="tab-btn text-lg py-3 px-2" onclick="showTab('profitCalculator')">盈利测算</button>
+        </nav>
+
+        <main>
+            <div id="marketOverview" class="tab-content">
+                <div class="p-4 bg-white/50 rounded-lg">
+                    <h2 class="text-2xl font-semibold text-center mb-6 text-[#4B684F]">市场核心数据</h2>
+                    <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                        新加坡母婴市场虽然规模不大，但因其高人均消费能力和对高品质产品的追求而充满机遇。随着新生代父母成为消费主力，市场对创新、安全、便捷的母婴产品需求持续增长。本部分将为您展示市场的宏观数据，帮助您快速建立整体认知。
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        <div class="kpi-card">
+                            <h3 class="text-lg font-medium text-gray-500">市场规模 (预计)</h3>
+                            <p class="text-4xl font-bold text-[#6D9773] mt-2">S$ 5.5亿</p>
+                            <p class="text-sm text-gray-400 mt-1">2025年</p>
+                        </div>
+                        <div class="kpi-card">
+                            <h3 class="text-lg font-medium text-gray-500">年复合增长率</h3>
+                            <p class="text-4xl font-bold text-[#6D9773] mt-2">~4.8%</p>
+                            <p class="text-sm text-gray-400 mt-1">2023-2028</p>
+                        </div>
+                        <div class="kpi-card">
+                            <h3 class="text-lg font-medium text-gray-500">年新生儿数量</h3>
+                            <p class="text-4xl font-bold text-[#6D9773] mt-2">~35,000</p>
+                            <p class="text-sm text-gray-400 mt-1">稳定水平</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="p-6 bg-white rounded-lg shadow-sm">
+                            <h3 class="text-xl font-semibold text-center mb-4">市场规模增长趋势 (S$ 亿)</h3>
+                            <div class="chart-container">
+                                <canvas id="marketGrowthChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-sm">
+                            <h3 class="text-xl font-semibold text-center mb-4">主要品类市场份额</h3>
+                             <div class="chart-container">
+                                <canvas id="categoryShareChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="consumerInsights" class="tab-content hidden">
+                 <div class="p-4 bg-white/50 rounded-lg">
+                    <h2 class="text-2xl font-semibold text-center mb-6 text-[#4B684F]">解码新加坡父母的购物行为</h2>
+                    <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                        了解您的目标客户是成功的关键。新加坡的父母普遍受过良好教育，收入水平较高，他们在做购买决策时非常理性，并高度依赖线上信息。本部分将深入分析他们的购物动机和渠道偏好，助您精准营销。
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="p-6 bg-white rounded-lg shadow-sm">
+                            <h3 class="text-xl font-semibold text-center mb-4">核心购买驱动因素</h3>
+                            <div class="chart-container h-[400px] md:h-[450px]">
+                                <canvas id="purchasingDriversChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-sm flex flex-col justify-center">
+                            <h3 class="text-xl font-semibold text-center mb-6">消费者画像 & 渠道偏好</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-[#E3F0E4] rounded-full flex items-center justify-center text-2xl">👩‍💻</div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg">数字化原住民 (28-40岁)</h4>
+                                        <p class="text-gray-600">主力消费人群，善于利用社交媒体 (Instagram, Facebook) 和母婴论坛获取信息和口碑。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-[#E3F0E4] rounded-full flex items-center justify-center text-2xl">🛒</div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg">线上购物是主流</h4>
+                                        <p class="text-gray-600">偏好综合电商平台如 <span class="font-semibold text-[#6D9773]">Shopee, Lazada, Amazon.sg</span>，也会光顾 <span class="font-semibold text-[#6D9773]">Mothercare, Pupsik Studio</span> 等垂直母婴网站。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                     <div class="flex-shrink-0 w-12 h-12 bg-[#E3F0E4] rounded-full flex items-center justify-center text-2xl">❤️</div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg">重视品牌与社群</h4>
+                                        <p class="text-gray-600">对国际知名品牌有较高信任度，同时容易受本地网红妈妈 (mom-fluencers) 和社群推荐的影响。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="opportunityAnalysis" class="tab-content hidden">
+                <div class="p-4 bg-white/50 rounded-lg">
+                    <h2 class="text-2xl font-semibold text-center mb-6 text-[#4B684F]">寻找高潜力产品赛道</h2>
+                    <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                        不是所有产品都能带来高回报。理想的产品应位于“高需求、高利润”的象限。此交互式图表分析了不同品类的市场需求热度与潜在利润率。气泡大小代表市场规模。请点击气泡查看该分类下的具体产品建议。
+                    </p>
+                    <div class="p-6 bg-white rounded-lg shadow-sm">
+                        <div class="w-full mb-4">
+                            <div class="chart-container h-[450px] md:h-[500px] max-w-4xl">
+                                <canvas id="opportunityChart"></canvas>
+                            </div>
+                        </div>
+                         <div id="productSuggestion" class="mt-8 p-6 bg-[#F8FBF8] rounded-lg border border-dashed border-[#6D9773] text-center transition-all duration-300">
+                            <p class="text-gray-600">请点击图表中的气泡，查看具体产品机会。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profitCalculator" class="tab-content hidden">
+                <div class="p-4 bg-white/50 rounded-lg">
+                    <h2 class="text-2xl font-semibold text-center mb-6 text-[#4B684F]">单品盈利能力测算器</h2>
+                    <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                        发现一个好产品后，最关键的是测算其盈利能力。我们以“益智电动玩具车”为例，为您展示一个简化的成本-利润模型。您也可以在下方输入自己的数据，快速评估您的选品的盈利潜力。
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="p-6 bg-white rounded-lg shadow-sm">
+                            <h3 class="text-xl font-semibold mb-4">案例分析：益智电动玩具车</h3>
+                            <div class="space-y-4 text-gray-700">
+                                <div class="flex justify-between"><span>中国采购成本 (1688):</span> <span class="font-medium">S$ 65 (约 ¥300)</span></div>
+                                <div class="flex justify-between"><span>国际运费 & 税费 (预估):</span> <span class="font-medium">S$ 20</span></div>
+                                <div class="flex justify-between border-b pb-2"><span>总到手成本:</span> <span class="font-semibold text-red-600">S$ 85</span></div>
+                                <div class="flex justify-between pt-2"><span>新加坡市场售价 (Shopee):</span> <span class="font-medium">S$ 170 (约 ¥800)</span></div>
+                                <div class="flex justify-between"><span>平台佣金 & 交易费 (~8%):</span> <span class="font-medium">- S$ 13.6</span></div>
+                                <div class="flex justify-between"><span>营销及包装成本 (预估 10%):</span> <span class="font-medium">- S$ 17</span></div>
+                                <div class="flex justify-between border-b pb-2"><span>净收入:</span> <span class="font-semibold text-green-700">S$ 139.4</span></div>
+                                <div class="mt-4 p-4 bg-green-50 rounded-lg text-center">
+                                    <p class="text-lg">单件净利润</p>
+                                    <p class="text-3xl font-bold text-green-800">S$ 54.4</p>
+                                    <p class="text-lg mt-1">利润率: <span class="font-bold">~32%</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-sm">
+                            <h3 class="text-xl font-semibold mb-4">开始您的盈利测算</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="cost" class="block text-sm font-medium text-gray-700">产品采购成本 (S$)</label>
+                                    <input type="number" id="cost" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#6D9773] focus:ring-[#6D9773] sm:text-sm" placeholder="例如: 65">
+                                </div>
+                                <div>
+                                    <label for="shipping" class="block text-sm font-medium text-gray-700">运费及税费 (S$)</label>
+                                    <input type="number" id="shipping" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#6D9773] focus:ring-[#6D9773] sm:text-sm" placeholder="例如: 20">
+                                </div>
+                                <div>
+                                    <label for="price" class="block text-sm font-medium text-gray-700">计划销售价格 (S$)</label>
+                                    <input type="number" id="price" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#6D9773] focus:ring-[#6D9773] sm:text-sm" placeholder="例如: 170">
+                                </div>
+                                <div>
+                                    <label for="fees" class="block text-sm font-medium text-gray-700">平台及营销费率 (%)</label>
+                                    <input type="number" id="fees" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#6D9773] focus:ring-[#6D9773] sm:text-sm" placeholder="例如: 18" value="18">
+                                </div>
+                                <button onclick="calculateProfit()" class="w-full bg-[#6D9773] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#5a7e60] transition-colors">计算利润</button>
+                                <div id="result" class="mt-4 p-4 bg-gray-50 rounded-lg text-center hidden">
+                                    <p class="text-lg">预估单件净利润</p>
+                                    <p id="profitValue" class="text-3xl font-bold text-gray-800"></p>
+                                    <p id="marginValue" class="text-lg mt-1"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    function showTab(tabId) {
+        tabs.forEach(tab => {
+            tab.classList.remove('active');
+            if (tab.getAttribute('onclick').includes(tabId)) {
+                tab.classList.add('active');
+            }
+        });
+        contents.forEach(content => {
+            content.classList.add('hidden');
+            if (content.id === tabId) {
+                content.classList.remove('hidden');
+            }
+        });
+    }
+
+    function calculateProfit() {
+        const cost = parseFloat(document.getElementById('cost').value) || 0;
+        const shipping = parseFloat(document.getElementById('shipping').value) || 0;
+        const price = parseFloat(document.getElementById('price').value) || 0;
+        const fees = parseFloat(document.getElementById('fees').value) || 0;
+
+        if (price === 0) {
+            alert('请输入计划销售价格');
+            return;
+        }
+
+        const totalCost = cost + shipping;
+        const totalFees = price * (fees / 100);
+        const netIncome = price - totalFees;
+        const profit = netIncome - totalCost;
+        const margin = (profit / price) * 100;
+
+        document.getElementById('profitValue').innerText = `S$ ${profit.toFixed(2)}`;
+        document.getElementById('marginValue').innerText = `利润率: ${margin.toFixed(1)}%`;
+        document.getElementById('result').classList.remove('hidden');
+    }
+
+    const chartData = {
+        marketGrowth: {
+            labels: ['2022', '2023', '2024(E)', '2025(E)', '2026(E)'],
+            data: [4.8, 5.0, 5.2, 5.5, 5.8]
+        },
+        categoryShare: {
+            labels: ['婴儿食品', '婴儿用品 (喂养/洗护)', '婴儿玩具', '婴儿服装', '婴儿车/家具'],
+            data: [35, 25, 18, 12, 10]
+        },
+        purchasingDrivers: {
+            labels: ['产品安全/质量', '品牌信誉', '朋友/社群推荐', '价格/折扣', '功能/创新'],
+            data: [95, 80, 75, 60, 55]
+        },
+        opportunity: {
+            datasets: [
+                { label: '婴儿车/安全座椅', data: [{ x: 65, y: 40, r: 25 }] },
+                { label: '益智/早教玩具', data: [{ x: 80, y: 45, r: 30 }] },
+                { label: '有机婴儿食品', data: [{ x: 90, y: 25, r: 40 }] },
+                { label: '高端婴儿护肤', data: [{ x: 70, y: 55, r: 20 }] },
+                { label: '智能母婴电器', data: [{ x: 60, y: 50, r: 18 }] },
+                { label: '设计师品牌童装', data: [{ x: 50, y: 60, r: 15 }] },
+                { label: '普通奶粉/尿布', data: [{ x: 95, y: 15, r: 50 }] },
+            ],
+            suggestions: {
+                '婴儿车/安全座椅': { title: '机会点: 轻便型与多功能婴儿车', text: '新加坡家庭注重出行便利，轻便、易折叠、可带上飞机的婴儿车是热门。同时，具备多种模式（如睡篮、座椅转换）的高性价比安全座椅也很有市场。'},
+                '益智/早教玩具': { title: '机会点: STEAM与环保材质玩具', text: '父母愿意为孩子的教育投资。符合STEAM理念、能锻炼逻辑思维和创造力的玩具需求旺盛。采用环保、无毒材质的玩具也是重要的加分项。'},
+                '有机婴儿食品': { title: '机会点: 功能性辅食与健康零食', text: '市场竞争激烈，但机会在于细分市场。例如针对特定年龄段、具备特定功能（如补铁、益生菌）的有机辅食，以及低糖、无添加的健康幼儿零食。'},
+                '高端婴儿护肤': { title: '机会点: 天然成分与抗敏修复', text: '针对新加坡湿热气候，主打天然、温和、抗敏、修复湿疹的护肤品有很高需求。小众高端品牌有很大机会通过口碑营销打开市场。'},
+                '智能母婴电器': { title: '机会点: 解决痛点的便捷电器', text: '例如恒温调奶器、辅食机、消毒烘干机等能解放父母双手的智能小家电。产品需要突出便捷性、安全性和易于清洁的特点。'},
+                '设计师品牌童装': { title: '机会点: 独特设计与亲子装', text: '价格敏感度较低，父母愿意为独特的设计和舒适的面料买单。亲子装概念也越来越受欢迎，可以作为一个营销亮点。'},
+                '普通奶粉/尿布': { title: '机会点: 饱和市场，谨慎进入', text: '这是刚需市场，但已被大品牌牢牢占据，利润空间被压缩。新品牌进入门槛高，需要巨大的营销投入和渠道优势。'},
+            }
+        }
+    };
+
+    window.onload = function() {
+        const chartDefaults = {
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            family: "'Noto Sans SC', sans-serif",
+                            size: 12
+                        }
+                    }
+                },
+                tooltip: {
+                    titleFont: { family: "'Noto Sans SC', sans-serif" },
+                    bodyFont: { family: "'Noto Sans SC', sans-serif" }
+                }
+            },
+            responsive: true,
+            maintainAspectRatio: false
+        };
+        
+        const ctxGrowth = document.getElementById('marketGrowthChart').getContext('2d');
+        new Chart(ctxGrowth, {
+            type: 'line',
+            data: {
+                labels: chartData.marketGrowth.labels,
+                datasets: [{
+                    label: '市场规模',
+                    data: chartData.marketGrowth.data,
+                    borderColor: '#6D9773',
+                    backgroundColor: 'rgba(109, 151, 115, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: chartDefaults
+        });
+
+        const ctxCategory = document.getElementById('categoryShareChart').getContext('2d');
+        new Chart(ctxCategory, {
+            type: 'doughnut',
+            data: {
+                labels: chartData.categoryShare.labels,
+                datasets: [{
+                    label: '市场份额',
+                    data: chartData.categoryShare.data,
+                    backgroundColor: ['#6D9773', '#8FB996', '#B2D1B6', '#D4E8D7', '#F6FAF7'],
+                    borderColor: '#FDFBF8',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            },
+            options: chartDefaults
+        });
+        
+        const ctxDrivers = document.getElementById('purchasingDriversChart').getContext('2d');
+        new Chart(ctxDrivers, {
+            type: 'bar',
+            data: {
+                labels: chartData.purchasingDrivers.labels,
+                datasets: [{
+                    label: '重要度 (%)',
+                    data: chartData.purchasingDrivers.data,
+                    backgroundColor: '#8FB996',
+                    borderColor: '#6D9773',
+                    borderWidth: 1
+                }]
+            },
+            options: { ...chartDefaults, indexAxis: 'y' }
+        });
+
+        const ctxOpportunity = document.getElementById('opportunityChart').getContext('2d');
+        const opportunityChart = new Chart(ctxOpportunity, {
+            type: 'bubble',
+            data: {
+                datasets: chartData.opportunity.datasets.map((d, i) => ({
+                    ...d,
+                    backgroundColor: `rgba(${109 + i*20}, ${151 - i*10}, ${115 + i*15}, 0.7)`,
+                    borderColor: `rgb(${109 + i*20}, ${151 - i*10}, ${115 + i*15})`,
+                    borderWidth: 1,
+                }))
+            },
+            options: {
+                ...chartDefaults,
+                scales: {
+                    x: {
+                        title: { display: true, text: '市场需求热度 (指数)' },
+                        min: 40,
+                        max: 100
+                    },
+                    y: {
+                        title: { display: true, text: '潜在利润率 (指数)' },
+                        min: 10,
+                        max: 70
+                    }
+                },
+                plugins: {
+                    ...chartDefaults.plugins,
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.x !== null) {
+                                    label += `需求${context.parsed.x}, 利润${context.parsed.y}`;
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const datasetIndex = elements[0].datasetIndex;
+                        const label = opportunityChart.data.datasets[datasetIndex].label;
+                        const suggestion = chartData.opportunity.suggestions[label];
+                        if (suggestion) {
+                           const suggestionBox = document.getElementById('productSuggestion');
+                           suggestionBox.innerHTML = `
+                                <h4 class="text-xl font-semibold text-[#4B684F]">${suggestion.title}</h4>
+                                <p class="mt-2 text-gray-700">${suggestion.text}</p>
+                           `;
+                        }
+                    }
+                }
+            }
+        });
+    };
+</script>
+</body>
+</html>
